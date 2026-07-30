@@ -1,0 +1,391 @@
+/**
+ * IMAGE CAROUSEL COMPONENT - CSS
+ * Pinterest-style responsive image carousel
+ * 
+ * Usage: Include this CSS file in your HTML head
+ * Customize the CSS variables below for easy theming
+ */
+
+/* ============================================
+   CSS CUSTOM PROPERTIES - Easy Theme Updates
+   Change these variables to customize the carousel
+   ============================================ */
+:root {
+    --carousel-bg: #070910;
+    --carousel-text-primary: #f5f7ff;
+    --carousel-text-muted: #a4aabb;
+    --carousel-accent: #7c5cff;
+    --carousel-accent-cyan: #22e6c7;
+    --carousel-border: rgba(255, 255, 255, 0.1);
+    --carousel-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    --carousel-transition: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+    --carousel-max-width: 900px;
+}
+
+/* ============================================
+   CAROUSEL CONTAINER
+   ============================================ */
+.image-carousel-wrapper {
+    max-width: var(--carousel-max-width);
+    margin: 0 auto;
+}
+
+.carousel-section-title {
+    font-size: clamp(24px, 5vw, 32px);
+    font-weight: 700;
+    margin-bottom: 30px;
+    letter-spacing: -0.5px;
+    color: var(--carousel-text-primary);
+}
+
+.carousel-section-subtitle {
+    color: var(--carousel-text-muted);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* ============================================
+   MAIN CAROUSEL CONTAINER
+   ============================================ */
+.carousel-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--carousel-shadow);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+    border: 1px solid var(--carousel-border);
+}
+
+/* ============================================
+   IMAGE & OVERLAY LAYER
+   ============================================ */
+.carousel-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform var(--carousel-transition);
+}
+
+/* Smooth zoom on hover (subtle) */
+.carousel-container:hover .carousel-image {
+    transform: scale(1.02);
+}
+
+/* ============================================
+   TITLE OVERLAY (Bottom Gradient)
+   ============================================ */
+.carousel-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40%;
+    background: linear-gradient(
+        to top,
+        rgba(7, 9, 16, 0.95),
+        rgba(7, 9, 16, 0.6),
+        transparent
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 30px 25px;
+    z-index: 2;
+}
+
+.carousel-title {
+    font-size: clamp(18px, 3vw, 26px);
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+    color: var(--carousel-text-primary);
+}
+
+.carousel-subtitle {
+    font-size: 13px;
+    color: var(--carousel-text-muted);
+    opacity: 0.9;
+}
+
+/* ============================================
+   COUNTER BADGE (Top Right Corner)
+   ============================================ */
+.carousel-counter {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(124, 92, 255, 0.15);
+    border: 1px solid rgba(124, 92, 255, 0.4);
+    color: var(--carousel-accent-cyan);
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    backdrop-filter: blur(10px);
+    z-index: 3;
+    transition: all var(--carousel-transition);
+}
+
+.carousel-container:hover .carousel-counter {
+    background: rgba(124, 92, 255, 0.25);
+    border-color: rgba(124, 92, 255, 0.6);
+}
+
+/* ============================================
+   PREV/NEXT BUTTONS
+   ============================================ */
+.carousel-nav-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(124, 92, 255, 0.1);
+    border: 1px solid rgba(124, 92, 255, 0.3);
+    color: var(--carousel-accent);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    transition: all var(--carousel-transition);
+    z-index: 4;
+    backdrop-filter: blur(10px);
+}
+
+.carousel-nav-button:hover {
+    background: rgba(124, 92, 255, 0.25);
+    border-color: rgba(124, 92, 255, 0.6);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-nav-button:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+.carousel-prev {
+    left: 20px;
+}
+
+.carousel-next {
+    right: 20px;
+}
+
+/* Hide buttons on mobile by default, show on hover */
+@media (max-width: 768px) {
+    .carousel-nav-button {
+        opacity: 0;
+        transition: opacity var(--carousel-transition);
+    }
+
+    .carousel-container:hover .carousel-nav-button {
+        opacity: 1;
+    }
+}
+
+/* ============================================
+   DOT INDICATORS
+   ============================================ */
+.carousel-indicators-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+    min-height: 30px;
+}
+
+.carousel-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    transition: all var(--carousel-transition);
+}
+
+.carousel-dot:hover {
+    background: rgba(255, 255, 255, 0.4);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.carousel-dot.active {
+    width: 28px;
+    border-radius: 4px;
+    background: linear-gradient(135deg, var(--carousel-accent), var(--carousel-accent-cyan));
+    border-color: transparent;
+}
+
+/* Show ellipsis for overflow */
+.carousel-dots-ellipsis {
+    width: 20px;
+    text-align: center;
+    color: var(--carousel-text-muted);
+    font-size: 12px;
+    line-height: 1;
+}
+
+/* ============================================
+   AUTOPLAY PROGRESS INDICATOR (Optional)
+   ============================================ */
+.carousel-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--carousel-accent), var(--carousel-accent-cyan));
+    width: 0%;
+    z-index: 5;
+    transition: width linear;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+/* Fade transition for images */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.carousel-image {
+    animation: fadeIn var(--carousel-transition);
+}
+
+/* Pulse animation for active dot */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.carousel-dot.active {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* ============================================
+   ACCESSIBILITY: PREFERS REDUCED MOTION
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+    .carousel-image,
+    .carousel-nav-button,
+    .carousel-dot,
+    .carousel-counter,
+    .carousel-progress {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+/* Tablet */
+@media (max-width: 768px) {
+    .carousel-container {
+        aspect-ratio: 16 / 10;
+        border-radius: 16px;
+    }
+
+    .carousel-overlay {
+        padding: 20px 18px;
+        height: 35%;
+    }
+
+    .carousel-title {
+        font-size: 18px;
+        margin-bottom: 6px;
+    }
+
+    .carousel-subtitle {
+        font-size: 12px;
+    }
+
+    .carousel-counter {
+        top: 15px;
+        right: 15px;
+        padding: 6px 12px;
+        font-size: 11px;
+    }
+
+    .carousel-nav-button {
+        width: 44px;
+        height: 44px;
+        font-size: 20px;
+    }
+
+    .carousel-prev {
+        left: 12px;
+    }
+
+    .carousel-next {
+        right: 12px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .carousel-container {
+        aspect-ratio: 1 / 1;
+        border-radius: 12px;
+    }
+
+    .carousel-overlay {
+        padding: 16px 14px;
+        height: 40%;
+    }
+
+    .carousel-title {
+        font-size: 16px;
+        margin-bottom: 4px;
+    }
+
+    .carousel-subtitle {
+        font-size: 11px;
+    }
+
+    .carousel-counter {
+        top: 12px;
+        right: 12px;
+        padding: 5px 10px;
+        font-size: 10px;
+    }
+
+    .carousel-nav-button {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .carousel-indicators-container {
+        margin-top: 18px;
+        gap: 6px;
+    }
+
+    .carousel-dot {
+        width: 6px;
+        height: 6px;
+    }
+
+    .carousel-dot.active {
+        width: 24px;
+    }
+}

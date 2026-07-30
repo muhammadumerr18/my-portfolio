@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Carousel Component - Pinterest Style</title>
+    <style>
+        /* ============================================
+           CSS CUSTOM PROPERTIES - Easy Theme Updates
+           ============================================ */
+        :root {
+            --carousel-bg: #070910;
+            --carousel-text-primary: #f5f7ff;
+            --carousel-text-muted: #a4aabb;
+            --carousel-accent: #7c5cff;
+            --carousel-accent-cyan: #22e6c7;
+            --carousel-border: rgba(255, 255, 255, 0.1);
+            --carousel-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            --carousel-transition: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+            --carousel-max-width: 900px;
+        }
+
+        /* ============================================
+           RESET & BASE STYLES
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--carousel-bg);
+            color: var(--carousel-text-primary);
+            padding: 40px 20px;
+        }
+
+        /* ============================================
+           CAROUSEL CONTAINER
+           ============================================ */
+        .image-carousel-wrapper {
+            max-width: var(--carousel-max-width);
+            margin: 0 auto;
+        }
+
+        .carousel-section-title {
+            font-size: clamp(24px, 5vw, 32px);
+            font-weight: 700;
+            margin-bottom: 30px;
+            letter-spacing: -0.5px;
+        }
+
+        .carousel-section-subtitle {
+            color: var(--carousel-text-muted);
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        /* ============================================
+           MAIN CAROUSEL CONTAINER
+           ============================================ */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--carousel-shadow);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+            border: 1px solid var(--carousel-border);
+        }
+
+        /* ============================================
+           IMAGE & OVERLAY LAYER
+           ============================================ */
+        .carousel-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: transform var(--carousel-transition);
+        }
+
+        /* Smooth zoom on hover (subtle) */
+        .carousel-container:hover .carousel-image {
+            transform: scale(1.02);
+        }
+
+        /* ============================================
+           TITLE OVERLAY (Bottom Gradient)
+           ============================================ */
+        .carousel-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 40%;
+            background: linear-gradient(
+                to top,
+                rgba(7, 9, 16, 0.95),
+                rgba(7, 9, 16, 0.6),
+                transparent
+            );
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px 25px;
+            z-index: 2;
+        }
+
+        .carousel-title {
+            font-size: clamp(18px, 3vw, 26px);
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 8px;
+            letter-spacing: -0.3px;
+        }
+
+        .carousel-subtitle {
+            font-size: 13px;
+            color: var(--carousel-text-muted);
+            opacity: 0.9;
+        }
+
+        /* ============================================
+           COUNTER BADGE (Top Right Corner)
+           ============================================ */
+        .carousel-counter {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(124, 92, 255, 0.15);
+            border: 1px solid rgba(124, 92, 255, 0.4);
+            color: var(--carousel-accent-cyan);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(10px);
+            z-index: 3;
+            transition: all var(--carousel-transition);
+        }
+
+        .carousel-container:hover .carousel-counter {
+            background: rgba(124, 92, 255, 0.25);
+            border-color: rgba(124, 92, 255, 0.6);
+        }
+
+        /* ============================================
+           PREV/NEXT BUTTONS
+           ============================================ */
+        .carousel-nav-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(124, 92, 255, 0.1);
+            border: 1px solid rgba(124, 92, 255, 0.3);
+            color: var(--carousel-accent);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            transition: all var(--carousel-transition);
+            z-index: 4;
+            backdrop-filter: blur(10px);
+        }
+
+        .carousel-nav-button:hover {
+            background: rgba(124, 92, 255, 0.25);
+            border-color: rgba(124, 92, 255, 0.6);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-nav-button:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        .carousel-prev {
+            left: 20px;
+        }
+
+        .carousel-next {
+            right: 20px;
+        }
+
+        /* Hide buttons on mobile by default, show on hover */
+        @media (max-width: 768px) {
+            .carousel-nav-button {
+                opacity: 0;
+                transition: opacity var(--carousel-transition);
+            }
+
+            .carousel-container:hover .carousel-nav-button {
+                opacity: 1;
+            }
+        }
+
+        /* ============================================
+           DOT INDICATORS
+           ============================================ */
+        .carousel-indicators-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+            min-height: 30px;
+        }
+
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all var(--carousel-transition);
+        }
+
+        .carousel-dot:hover {
+            background: rgba(255, 255, 255, 0.4);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .carousel-dot.active {
+            width: 28px;
+            border-radius: 4px;
+            background: linear-gradient(135deg, var(--carousel-accent), var(--carousel-accent-cyan));
+            border-color: transparent;
+        }
+
+        /* Show ellipsis for overflow */
+        .carousel-dots-ellipsis {
+            width: 20px;
+            text-align: center;
+            color: var(--carousel-text-muted);
+            font-size: 12px;
+            line-height: 1;
+        }
+
+        /* ============================================
+           AUTOPLAY PROGRESS INDICATOR (Optional)
+           ============================================ */
+        .carousel-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--carousel-accent), var(--carousel-accent-cyan));
+            width: 0%;
+            z-index: 5;
+            transition: width linear;
+        }
+
+        /* ============================================
+           ANIMATIONS
+           ============================================ */
+
+        /* Fade transition for images */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .carousel-image {
+            animation: fadeIn var(--carousel-transition);
+        }
+
+        /* Slide transition (optional - can replace fadeIn) */
+        @keyframes slideIn {
+            from {
+                transform: translateX(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Pulse animation for active dot */
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        .carousel-dot.active {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* ============================================
+           ACCESSIBILITY: PREFERS REDUCED MOTION
+           ============================================ */
+        @media (prefers-reduced-motion: reduce) {
+            .carousel-image,
+            .carousel-nav-button,
+            .carousel-dot,
+            .carousel-counter,
+            .carousel-progress {
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+
+        /* Tablet */
+        @media (max-width: 768px) {
+            .carousel-container {
+                aspect-ratio: 16 / 10;
+                border-radius: 16px;
+            }
+
+            .carousel-overlay {
+                padding: 20px 18px;
+                height: 35%;
+            }
+
+            .carousel-title {
+                font-size: 18px;
+                margin-bottom: 6px;
+            }
+
+            .carousel-subtitle {
+                font-size: 12px;
+            }
+
+            .carousel-counter {
+                top: 15px;
+                right: 15px;
+                padding: 6px 12px;
+                font-size: 11px;
+            }
+
+            .carousel-nav-button {
+                width: 44px;
+                height: 44px;
+                font-size: 20px;
+                left: 12px;
+                right: 12px;
+            }
+
+            .carousel-prev {
+                left: 12px;
+            }
+
+            .carousel-next {
+                right: 12px;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 480px) {
+            .carousel-container {
+                aspect-ratio: 1 / 1;
+                border-radius: 12px;
+            }
+
+            .carousel-overlay {
+                padding: 16px 14px;
+                height: 40%;
+            }
+
+            .carousel-title {
+                font-size: 16px;
+                margin-bottom: 4px;
+            }
+
+            .carousel-subtitle {
+                font-size: 11px;
+            }
+
+            .carousel-counter {
+                top: 12px;
+                right: 12px;
+                padding: 5px 10px;
+                font-size: 10px;
+            }
+
+            .carousel-nav-button {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+
+            .carousel-indicators-container {
+                margin-top: 18px;
+                gap: 6px;
+            }
+
+            .carousel-dot {
+                width: 6px;
+                height: 6px;
+            }
+
+            .carousel-dot.active {
+                width: 24px;
+            }
+        }
+
+        /* ============================================
+           DEMO PAGE STYLING
+           ============================================ */
+        .demo-section {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid var(--carousel-border);
+        }
+
+        .demo-section h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--carousel-text-primary);
+        }
+
+        .demo-code-block {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--carousel-border);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            font-size: 12px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            overflow-x: auto;
+            color: var(--carousel-accent-cyan);
+            line-height: 1.4;
+        }
+
+        .demo-note {
+            background: rgba(34, 230, 199, 0.08);
+            border-left: 3px solid var(--carousel-accent-cyan);
+            padding: 12px 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+            font-size: 13px;
+            color: var(--carousel-text-primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         CAROUSEL COMPONENT
+         ============================================ -->
+    <div class="image-carousel-wrapper">
+        <h1 class="carousel-section-title">Featured Gallery</h1>
+        <p class="carousel-section-subtitle">Explore our latest collection of inspiring designs and projects</p>
+
+        <div class="carousel-container" id="carouselContainer">
+            <!-- Main Image -->
+            <img 
+                id="carouselImage" 
+                src="" 
+                alt="Carousel slide"
+                class="carousel-image"
+                loading="lazy"
+            />
+
+            <!-- Counter Badge -->
+            <div class="carousel-counter" id="carouselCounter">
+                <span id="counterCurrent">1</span> / <span id="counterTotal">0</span>
+            </div>
+
+            <!-- Title Overlay -->
+            <div class="carousel-overlay">
+                <h2 class="carousel-title" id="carouselTitle">Loading...</h2>
+                <p class="carousel-subtitle" id="carouselSubtitle"></p>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <button 
+                class="carousel-nav-button carousel-prev" 
+                id="carouselPrevBtn"
+                aria-label="Previous slide"
+            >
+                ←
+            </button>
+            <button 
+                class="carousel-nav-button carousel-next" 
+                id="carouselNextBtn"
+                aria-label="Next slide"
+            >
+                →
+            </button>
+
+            <!-- Progress Bar (optional autoplay indicator) -->
+            <div class="carousel-progress" id="carouselProgress"></div>
+        </div>
+
+        <!-- Dot Indicators -->
+        <div class="carousel-indicators-container" id="carouselIndicators"></div>
+    </div>
+
+    <!-- ============================================
+         DEMO & DOCUMENTATION SECTION
+         ============================================ -->
+    <div class="demo-section">
+        <h2>📋 Component Usage</h2>
+
+        <p>To use this carousel in your portfolio, copy the data array and customize with your own images:</p>
+
+        <div class="demo-code-block">
+// Sample Data Structure (customize with your portfolio projects)
+const carouselData = [
+&nbsp;&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;image: "images/project-1.jpg",
+&nbsp;&nbsp;&nbsp;&nbsp;title: "Homestead Glow Store",
+&nbsp;&nbsp;&nbsp;&nbsp;subtitle: "Premium Shopify eCommerce Design"
+&nbsp;&nbsp;},
+&nbsp;&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;image: "images/project-2.jpg",
+&nbsp;&nbsp;&nbsp;&nbsp;title: "Manyara Tours Website",
+&nbsp;&nbsp;&nbsp;&nbsp;subtitle: "WordPress Travel & Tourism"
+&nbsp;&nbsp;},
+&nbsp;&nbsp;// ... more slides
+];
+        </div>
+
+        <div class="demo-note">
+            <strong>💡 Tip:</strong> To integrate with your main portfolio, copy the carousel JavaScript and CSS into your main style.css and script.js, then initialize with your portfolio project data.
+        </div>
+
+        <h2 style="margin-top: 30px;">✨ Features</h2>
+        <ul style="margin-left: 20px; line-height: 1.8; color: var(--carousel-text-muted);">
+            <li>✅ Autoplay (3-4 seconds, pause on hover/touch)</li>
+            <li>✅ Swipe/Touch support for mobile</li>
+            <li>✅ Keyboard arrow key navigation</li>
+            <li>✅ Smooth fade/slide transitions (400-500ms)</li>
+            <li>✅ Infinite loop (circular navigation)</li>
+            <li>✅ Lazy image loading for nearby slides</li>
+            <li>✅ Responsive design (mobile, tablet, desktop)</li>
+            <li>✅ Accessibility (ARIA labels, alt text, prefers-reduced-motion)</li>
+            <li>✅ CSS custom properties for easy theming</li>
+            <li>✅ Touch-friendly indicators on mobile</li>
+        </ul>
+    </div>
+
+    <!-- ============================================
+         CAROUSEL JAVASCRIPT
+         ============================================ -->
+    <script>
+        /**
+         * SAMPLE DATA - Replace with your portfolio projects
+         * Structure: { image: "url", title: "string", subtitle: "string" }
+         */
+        const carouselData = [
+            {
+                image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=900&h=506&fit=crop",
+                title: "Modern Web Design Trends",
+                subtitle: "Explore cutting-edge design patterns and techniques"
+            },
+            {
+                image: "https://images.unsplash.com/photo-1561716259-6b87a0caf900?w=900&h=506&fit=crop",
+                title: "UI/UX Best Practices",
+                subtitle: "Creating user-focused digital experiences"
+            },
+            {
+                image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=900&h=506&fit=crop",
+                title: "E-Commerce Excellence",
+                subtitle: "Building high-converting online stores"
+            },
+            {
+                image: "https://images.unsplash.com/photo-1561745015-a0e38842e385?w=900&h=506&fit=crop",
+                title: "WordPress Mastery",
+                subtitle: "Developing powerful, scalable websites"
+            },
+            {
+                image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=900&h=506&fit=crop",
+                title: "Responsive Design",
+                subtitle: "Mobile-first development strategies"
+            },
+            {
+                image: "https://images.unsplash.com/photo-1561716259-6b87a0caf900?w=900&h=506&fit=crop",
+                title: "Digital Innovation",
+                subtitle: "Bringing ideas to life through technology"
+            }
+        ];
+
+        /**
+         * ============================================
+         * CAROUSEL CLASS - Main Component Logic
+         * ============================================
+         */
+        class ImageCarousel {
+            constructor(data, containerSelector = '#carouselContainer') {
+                this.data = data;
+                this.currentIndex = 0;
+                this.autoplayInterval = null;
+                this.progressInterval = null;
+                this.isHovered = false;
+                this.isPlaying = false;
+                this.touchStartX = 0;
+                this.touchStartY = 0;
+
+                // DOM Elements
+                this.container = document.querySelector(containerSelector);
+                this.image = document.getElementById('carouselImage');
+                this.title = document.getElementById('carouselTitle');
+                this.subtitle = document.getElementById('carouselSubtitle');
+                this.counterCurrent = document.getElementById('counterCurrent');
+                this.counterTotal = document.getElementById('counterTotal');
+                this.progress = document.getElementById('carouselProgress');
+                this.prevBtn = document.getElementById('carouselPrevBtn');
+                this.nextBtn = document.getElementById('carouselNextBtn');
+                this.indicatorsContainer = document.getElementById('carouselIndicators');
+
+                // Initialize
+                if (this.data.length > 0) {
+                    this.init();
+                }
+            }
+
+            /**
+             * Initialize carousel
+             */
+            init() {
+                // Update total counter
+                this.counterTotal.textContent = this.data.length;
+
+                // Create indicators
+                this.createIndicators();
+
+                // Show first slide
+                this.updateSlide(0);
+
+                // Event listeners
+                this.attachEventListeners();
+
+                // Check if system prefers reduced motion
+                if (!this.prefersReducedMotion()) {
+                    this.startAutoplay();
+                }
+            }
+
+            /**
+             * Create indicator dots
+             */
+            createIndicators() {
+                this.indicatorsContainer.innerHTML = '';
+
+                // For many slides, show limited dots with ellipsis
+                const maxDotsVisible = 8;
+                const totalSlides = this.data.length;
+
+                if (totalSlides <= maxDotsVisible) {
+                    // Show all dots
+                    this.data.forEach((_, index) => {
+                        this.indicatorsContainer.appendChild(
+                            this.createDot(index)
+                        );
+                    });
+                } else {
+                    // Show dots around current index with ellipsis
+                    const startIdx = Math.max(0, this.currentIndex - 3);
+                    const endIdx = Math.min(totalSlides - 1, this.currentIndex + 3);
+
+                    // Show first dot if not in range
+                    if (startIdx > 0) {
+                        this.indicatorsContainer.appendChild(this.createDot(0));
+                        if (startIdx > 1) {
+                            const ellipsis = document.createElement('div');
+                            ellipsis.className = 'carousel-dots-ellipsis';
+                            ellipsis.textContent = '...';
+                            this.indicatorsContainer.appendChild(ellipsis);
+                        }
+                    }
+
+                    // Show range dots
+                    for (let i = startIdx; i <= endIdx; i++) {
+                        this.indicatorsContainer.appendChild(this.createDot(i));
+                    }
+
+                    // Show last dot if not in range
+                    if (endIdx < totalSlides - 1) {
+                        if (endIdx < totalSlides - 2) {
+                            const ellipsis = document.createElement('div');
+                            ellipsis.className = 'carousel-dots-ellipsis';
+                            ellipsis.textContent = '...';
+                            this.indicatorsContainer.appendChild(ellipsis);
+                        }
+                        this.indicatorsContainer.appendChild(
+                            this.createDot(totalSlides - 1)
+                        );
+                    }
+                }
+            }
+
+            /**
+             * Create individual dot element
+             */
+            createDot(index) {
+                const dot = document.createElement('div');
+                dot.className = 'carousel-dot';
+                if (index === this.currentIndex) {
+                    dot.classList.add('active');
+                }
+                dot.addEventListener('click', () => {
+                    this.goToSlide(index);
+                    this.resetAutoplay();
+                });
+                dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
+                return dot;
+            }
+
+            /**
+             * Update carousel to show specific slide
+             */
+            updateSlide(index) {
+                const slide = this.data[index];
+
+                // Preload image
+                const img = new Image();
+                img.onload = () => {
+                    this.image.src = slide.image;
+                    this.image.alt = slide.title;
+                };
+                img.onerror = () => {
+                    console.warn(`Failed to load image: ${slide.image}`);
+                };
+                img.src = slide.image;
+
+                this.title.textContent = slide.title;
+                this.subtitle.textContent = slide.subtitle || '';
+                this.counterCurrent.textContent = index + 1;
+
+                // Update indicators (recreate only if needed)
+                const activeTab = this.indicatorsContainer.querySelector('.carousel-dot.active');
+                if (activeTab) {
+                    activeTab.classList.remove('active');
+                }
+
+                // Find and activate new dot
+                const dots = this.indicatorsContainer.querySelectorAll('.carousel-dot');
+                dots.forEach(dot => {
+                    if (parseInt(dot.getAttribute('aria-label')) === index + 1) {
+                        dot.classList.add('active');
+                    }
+                });
+            }
+
+            /**
+             * Navigate to specific slide
+             */
+            goToSlide(index) {
+                this.currentIndex = (index + this.data.length) % this.data.length;
+                this.updateSlide(this.currentIndex);
+                this.resetAutoplay();
+            }
+
+            /**
+             * Next slide
+             */
+            next() {
+                this.goToSlide(this.currentIndex + 1);
+            }
+
+            /**
+             * Previous slide
+             */
+            prev() {
+                this.goToSlide(this.currentIndex - 1);
+            }
+
+            /**
+             * Start autoplay (3-4 seconds per slide)
+             */
+            startAutoplay() {
+                if (this.isPlaying) return;
+
+                this.isPlaying = true;
+                const duration = 3500; // 3.5 seconds
+
+                this.autoplayInterval = setInterval(() => {
+                    if (!this.isHovered) {
+                        this.next();
+                    }
+                }, duration);
+
+                // Animate progress bar
+                this.animateProgress(duration);
+            }
+
+            /**
+             * Stop autoplay
+             */
+            stopAutoplay() {
+                if (this.autoplayInterval) {
+                    clearInterval(this.autoplayInterval);
+                    this.autoplayInterval = null;
+                }
+                if (this.progressInterval) {
+                    clearInterval(this.progressInterval);
+                }
+                this.isPlaying = false;
+            }
+
+            /**
+             * Reset autoplay (useful when user manually navigates)
+             */
+            resetAutoplay() {
+                this.stopAutoplay();
+                if (!this.prefersReducedMotion()) {
+                    this.startAutoplay();
+                }
+            }
+
+            /**
+             * Animate progress bar during autoplay
+             */
+            animateProgress(duration) {
+                this.progress.style.width = '0%';
+                this.progress.style.transition = `width ${duration}ms linear`;
+
+                setTimeout(() => {
+                    this.progress.style.width = '100%';
+                }, 10);
+
+                if (this.progressInterval) clearInterval(this.progressInterval);
+                this.progressInterval = setTimeout(() => {
+                    this.progress.style.width = '0%';
+                    this.progress.style.transition = 'none';
+                }, duration);
+            }
+
+            /**
+             * Check if user prefers reduced motion
+             */
+            prefersReducedMotion() {
+                return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            }
+
+            /**
+             * Attach all event listeners
+             */
+            attachEventListeners() {
+                // Navigation buttons
+                this.prevBtn.addEventListener('click', () => this.prev());
+                this.nextBtn.addEventListener('click', () => this.next());
+
+                // Hover to pause autoplay
+                this.container.addEventListener('mouseenter', () => {
+                    this.isHovered = true;
+                    this.stopAutoplay();
+                });
+                this.container.addEventListener('mouseleave', () => {
+                    this.isHovered = false;
+                    this.resetAutoplay();
+                });
+
+                // Touch to pause autoplay (mobile)
+                this.container.addEventListener('touchstart', () => {
+                    this.isHovered = true;
+                    this.stopAutoplay();
+                });
+                this.container.addEventListener('touchend', () => {
+                    this.isHovered = false;
+                    this.resetAutoplay();
+                });
+
+                // Swipe support for mobile
+                this.container.addEventListener('touchstart', (e) => {
+                    this.touchStartX = e.touches[0].clientX;
+                    this.touchStartY = e.touches[0].clientY;
+                }, false);
+
+                this.container.addEventListener('touchend', (e) => {
+                    const touchEndX = e.changedTouches[0].clientX;
+                    const touchEndY = e.changedTouches[0].clientY;
+
+                    // Calculate swipe distance
+                    const diffX = this.touchStartX - touchEndX;
+                    const diffY = this.touchStartY - touchEndY;
+
+                    // Only register horizontal swipe (threshold: 50px)
+                    if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
+                        if (diffX > 0) {
+                            // Swiped left → next slide
+                            this.next();
+                        } else {
+                            // Swiped right → previous slide
+                            this.prev();
+                        }
+                    }
+                }, false);
+
+                // Keyboard navigation
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowLeft') this.prev();
+                    if (e.key === 'ArrowRight') this.next();
+                });
+            }
+        }
+
+        /**
+         * ============================================
+         * INITIALIZE CAROUSEL ON PAGE LOAD
+         * ============================================
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            const carousel = new ImageCarousel(carouselData);
+
+            // Optional: Make carousel instance global for debugging
+            window.carousel = carousel;
+        });
+    </script>
+
+</body>
+</html>

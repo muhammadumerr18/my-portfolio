@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Gallery - Image Carousel</title>
+    
+    <!-- Link the carousel CSS -->
+    <link rel="stylesheet" href="carousel-component.css">
+    
+    <style>
+        /* Your custom styles here */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #070910, #0d111c);
+            padding: 40px 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         CAROUSEL COMPONENT - Ready to use!
+         ============================================ -->
+    <div class="image-carousel-wrapper">
+        
+        <!-- Section Title -->
+        <h1 class="carousel-section-title">Featured Gallery</h1>
+        <p class="carousel-section-subtitle">Explore our latest collection of projects and inspiration</p>
+
+        <!-- Main Carousel Container -->
+        <div class="carousel-container" id="carouselContainer">
+            
+            <!-- Image Display -->
+            <img 
+                id="carouselImage" 
+                src="" 
+                alt="Carousel slide"
+                class="carousel-image"
+            />
+
+            <!-- Counter Badge (Top Right) -->
+            <div class="carousel-counter">
+                <span id="counterCurrent">1</span> / <span id="counterTotal">0</span>
+            </div>
+
+            <!-- Title & Description Overlay (Bottom) -->
+            <div class="carousel-overlay">
+                <h2 class="carousel-title" id="carouselTitle">Loading...</h2>
+                <p class="carousel-subtitle" id="carouselSubtitle"></p>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <button 
+                class="carousel-nav-button carousel-prev" 
+                id="carouselPrevBtn"
+                aria-label="Previous slide"
+            >
+                ←
+            </button>
+            <button 
+                class="carousel-nav-button carousel-next" 
+                id="carouselNextBtn"
+                aria-label="Next slide"
+            >
+                →
+            </button>
+
+            <!-- Progress Bar (Autoplay Indicator) -->
+            <div class="carousel-progress" id="carouselProgress"></div>
+
+        </div>
+
+        <!-- Dot Indicators (Auto-generated) -->
+        <div class="carousel-indicators-container" id="carouselIndicators"></div>
+
+    </div>
+
+    <!-- ============================================
+         CAROUSEL JAVASCRIPT
+         ============================================ -->
+    <script src="carousel-component.js"></script>
+
+    <script>
+        /**
+         * CUSTOMIZE YOUR CAROUSEL DATA HERE
+         * 
+         * Replace these with your own portfolio projects, images, and descriptions.
+         * Structure: { image: "url", title: "string", subtitle: "string" }
+         */
+        const carouselData = [
+            {
+                image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=900&h=506&fit=crop",
+                title: "Modern Web Design",
+                subtitle: "Responsive, user-focused digital experiences"
+            },
+            {
+                image: "https://images.unsplash.com/photo-1561716259-6b87a0caf900?w=900&h=506&fit=crop",
+                title: "UI/UX Excellence",
+                subtitle: "Creating beautiful interfaces that work"
+            },
+            {
+                image: "https://images.unsplash.com/photo-1561745015-a0e38842e385?w=900&h=506&fit=crop",
+                title: "E-Commerce Solutions",
+                subtitle: "Building high-converting online stores"
+            },
+            {
+                image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=900&h=506&fit=crop",
+                title: "WordPress Development",
+                subtitle: "Powerful, scalable web applications"
+            },
+            {
+                image: "https://images.unsplash.com/photo-1561716259-6b87a0caf900?w=900&h=506&fit=crop",
+                title: "Digital Strategy",
+                subtitle: "Innovation through technology"
+            },
+            {
+                image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=900&h=506&fit=crop",
+                title: "Project Success",
+                subtitle: "Delivering results that matter"
+            }
+        ];
+
+        /**
+         * Initialize the carousel with your data
+         * 
+         * Usage:
+         * const carousel = new ImageCarousel(dataArray, containerSelector);
+         * 
+         * Methods:
+         * - carousel.next()              // Go to next slide
+         * - carousel.prev()              // Go to previous slide
+         * - carousel.goToSlide(index)    // Jump to slide (0-indexed)
+         * - carousel.startAutoplay()     // Start automatic cycling
+         * - carousel.stopAutoplay()      // Stop automatic cycling
+         */
+        const carousel = new ImageCarousel(carouselData);
+
+        /**
+         * Optional: Add custom event handlers
+         * Uncomment below to add your own functionality
+         */
+
+        // // Pause carousel when user focuses on carousel
+        // document.getElementById('carouselContainer').addEventListener('focus', () => {
+        //     carousel.stopAutoplay();
+        // });
+
+        // // Resume carousel when user leaves carousel
+        // document.getElementById('carouselContainer').addEventListener('blur', () => {
+        //     carousel.startAutoplay();
+        // });
+
+        // // Log when slides change (for debugging)
+        // const originalNext = carousel.next.bind(carousel);
+        // carousel.next = function() {
+        //     console.log('Moving to slide:', carousel.currentIndex + 1);
+        //     originalNext();
+        // };
+    </script>
+
+</body>
+</html>

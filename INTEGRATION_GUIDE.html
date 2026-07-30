@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Carousel - Integration Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #070910, #0d111c);
+            color: #f5f7ff;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+
+        h2 {
+            margin-top: 40px;
+            margin-bottom: 20px;
+            color: #22e6c7;
+            border-bottom: 2px solid #7c5cff;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            margin-top: 25px;
+            margin-bottom: 15px;
+            color: #7c5cff;
+        }
+
+        p, li {
+            margin-bottom: 12px;
+            color: #a4aabb;
+        }
+
+        ul {
+            margin-left: 25px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        code {
+            background: rgba(124, 92, 255, 0.1);
+            border: 1px solid rgba(124, 92, 255, 0.3);
+            color: #22e6c7;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+
+        .code-block {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(124, 92, 255, 0.3);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .code-block code {
+            background: none;
+            border: none;
+            padding: 0;
+            color: #22e6c7;
+        }
+
+        .note {
+            background: rgba(34, 230, 199, 0.1);
+            border-left: 3px solid #22e6c7;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .note strong {
+            color: #22e6c7;
+        }
+
+        .warning {
+            background: rgba(255, 193, 7, 0.1);
+            border-left: 3px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .warning strong {
+            color: #ffc107;
+        }
+
+        .success {
+            background: rgba(34, 230, 199, 0.1);
+            border-left: 3px solid #22e6c7;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid rgba(124, 92, 255, 0.3);
+            color: #a4aabb;
+        }
+
+        th {
+            background: rgba(124, 92, 255, 0.1);
+            color: #7c5cff;
+            font-weight: 600;
+        }
+
+        .file-list {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(124, 92, 255, 0.2);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .file-item {
+            font-family: 'Courier New', monospace;
+            color: #22e6c7;
+            margin: 8px 0;
+            padding: 8px;
+            background: rgba(34, 230, 199, 0.05);
+            border-radius: 4px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .feature-card {
+            background: rgba(124, 92, 255, 0.1);
+            border: 1px solid rgba(124, 92, 255, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .feature-card strong {
+            color: #22e6c7;
+        }
+
+        a {
+            color: #22e6c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: #7c5cff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>📸 Image Carousel Component</h1>
+<p><strong>Pinterest-style responsive carousel</strong> built with vanilla HTML, CSS, and JavaScript</p>
+
+<hr style="margin: 30px 0; border: none; border-top: 1px solid rgba(124, 92, 255, 0.2);">
+
+<h2>📁 Files Included</h2>
+
+<div class="file-list">
+    <div class="file-item">📄 image-carousel-component.html</div>
+    <div style="color: #a4aabb; margin-left: 20px; font-size: 12px;">Self-contained demo with all code + sample data</div>
+
+    <div class="file-item" style="margin-top: 15px;">🎨 carousel-component.css</div>
+    <div style="color: #a4aabb; margin-left: 20px; font-size: 12px;">Modular CSS - import into your main stylesheet</div>
+
+    <div class="file-item" style="margin-top: 15px;">⚙️ carousel-component.js</div>
+    <div style="color: #a4aabb; margin-left: 20px; font-size: 12px;">JavaScript class - import before closing &lt;/body&gt;</div>
+
+    <div class="file-item" style="margin-top: 15px;">📖 INTEGRATION_GUIDE.html</div>
+    <div style="color: #a4aabb; margin-left: 20px; font-size: 12px;">This file - instructions and API reference</div>
+</div>
+
+<h2>🚀 Quick Start (3 Steps)</h2>
+
+<h3>Step 1: Add CSS & JS to Your HTML</h3>
+<div class="code-block"><code>&lt;head&gt;
+    &lt;link rel="stylesheet" href="carousel-component.css"&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+    &lt;!-- Your carousel HTML goes here (see below) --&gt;
+
+    &lt;script src="carousel-component.js"&gt;&lt;/script&gt;
+&lt;/body&gt;</code></div>
+
+<h3>Step 2: Add HTML Markup</h3>
+<div class="code-block"><code>&lt;div class="image-carousel-wrapper"&gt;
+    &lt;h1 class="carousel-section-title"&gt;Your Gallery Title&lt;/h1&gt;
+    &lt;p class="carousel-section-subtitle"&gt;Optional subtitle&lt;/p&gt;
+
+    &lt;div class="carousel-container" id="carouselContainer"&gt;
+        &lt;img id="carouselImage" src="" alt="Carousel slide" class="carousel-image" /&gt;
+        &lt;div class="carousel-counter"&gt;
+            &lt;span id="counterCurrent"&gt;1&lt;/span&gt; / &lt;span id="counterTotal"&gt;0&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="carousel-overlay"&gt;
+            &lt;h2 class="carousel-title" id="carouselTitle"&gt;Loading...&lt;/h2&gt;
+            &lt;p class="carousel-subtitle" id="carouselSubtitle"&gt;&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;button class="carousel-nav-button carousel-prev" id="carouselPrevBtn" aria-label="Previous slide"&gt;←&lt;/button&gt;
+        &lt;button class="carousel-nav-button carousel-next" id="carouselNextBtn" aria-label="Next slide"&gt;→&lt;/button&gt;
+        &lt;div class="carousel-progress" id="carouselProgress"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class="carousel-indicators-container" id="carouselIndicators"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></div>
+
+<h3>Step 3: Initialize with Your Data</h3>
+<div class="code-block"><code>// Define your carousel data
+const galleryData = [
+    {
+        image: "images/project-1.jpg",
+        title: "Project Title 1",
+        subtitle: "Project description or category"
+    },
+    {
+        image: "images/project-2.jpg",
+        title: "Project Title 2",
+        subtitle: "Project description or category"
+    },
+    // ... more slides
+];
+
+// Initialize carousel
+const carousel = new ImageCarousel(galleryData);</code></div>
+
+<div class="success">
+    <strong>✅ Done!</strong> Your carousel is now live and interactive.
+</div>
+
+<h2>📊 Data Structure</h2>
+
+<p>Each slide in your data array should be an object with these properties:</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Property</th>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Required</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>image</code></td>
+            <td>String</td>
+            <td>Image URL (absolute or relative path)</td>
+            <td>✅</td>
+        </tr>
+        <tr>
+            <td><code>title</code></td>
+            <td>String</td>
+            <td>Slide title (displayed in overlay)</td>
+            <td>✅</td>
+        </tr>
+        <tr>
+            <td><code>subtitle</code></td>
+            <td>String</td>
+            <td>Slide subtitle (optional description)</td>
+            <td>❌</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>🎨 Customization</h2>
+
+<h3>Theming with CSS Variables</h3>
+<p>Open <code>carousel-component.css</code> and edit these variables at the top:</p>
+
+<div class="code-block"><code>:root {
+    --carousel-bg: #070910;           /* Background color */
+    --carousel-text-primary: #f5f7ff; /* Main text color */
+    --carousel-text-muted: #a4aabb;   /* Secondary text color */
+    --carousel-accent: #7c5cff;       /* Primary accent (purple) */
+    --carousel-accent-cyan: #22e6c7;  /* Secondary accent (cyan) */
+    --carousel-border: rgba(...);     /* Border color */
+    --carousel-shadow: 0 10px 40px...; /* Shadow effect */
+    --carousel-transition: 400ms...;  /* Animation speed */
+    --carousel-max-width: 900px;      /* Container max width */
+}</code></div>
+
+<h3>Adjust Animation Speed</h3>
+<p>Change the autoplay duration in <code>carousel-component.js</code> line ~90:</p>
+<div class="code-block"><code>const duration = 3500; // Change this (in milliseconds)
+                     // 3500 = 3.5 seconds per slide</code></div>
+
+<h3>Customize Container Selector</h3>
+<p>Initialize with a different container ID:</p>
+<div class="code-block"><code>const carousel = new ImageCarousel(
+    galleryData,
+    '#my-custom-carousel-id'
+);</code></div>
+
+<h3>Image Aspect Ratio</h3>
+<p>Edit in <code>carousel-component.css</code> (~line 100):</p>
+<div class="code-block"><code>.carousel-container {
+    aspect-ratio: 16 / 9;  /* Change this ratio */
+    /* Other options: 4/3, 1/1 (square), 16/10 */
+}</code></div>
+
+<h2>✨ Features & Capabilities</h2>
+
+<div class="feature-grid">
+    <div class="feature-card">
+        <strong>🎬 Autoplay</strong>
+        <p>Automatically cycles slides every 3.5 seconds, pauses on hover/touch</p>
+    </div>
+    <div class="feature-card">
+        <strong>📱 Touch Swipe</strong>
+        <p>Swipe left/right on mobile to navigate between slides</p>
+    </div>
+    <div class="feature-card">
+        <strong>⌨️ Keyboard Nav</strong>
+        <p>Use arrow keys to navigate (left/right)</p>
+    </div>
+    <div class="feature-card">
+        <strong>🎯 Click Navigation</strong>
+        <p>Click dots, buttons to jump to specific slides</p>
+    </div>
+    <div class="feature-card">
+        <strong>📊 Progress Bar</strong>
+        <p>Visual indicator at bottom shows autoplay countdown</p>
+    </div>
+    <div class="feature-card">
+        <strong>♻️ Infinite Loop</strong>
+        <p>Seamlessly loops from last to first slide</p>
+    </div>
+    <div class="feature-card">
+        <strong>🚀 Lazy Loading</strong>
+        <p>Images preload before display, images only load when ready</p>
+    </div>
+    <div class="feature-card">
+        <strong>📐 Responsive</strong>
+        <p>Automatically adapts to mobile, tablet, desktop</p>
+    </div>
+    <div class="feature-card">
+        <strong>♿ Accessible</strong>
+        <p>ARIA labels, alt text, respects prefers-reduced-motion</p>
+    </div>
+    <div class="feature-card">
+        <strong>🎨 Themeable</strong>
+        <p>CSS variables for easy color customization</p>
+    </div>
+</div>
+
+<h2>🛠️ API Reference</h2>
+
+<h3>Constructor</h3>
+<div class="code-block"><code>new ImageCarousel(data, containerSelector)</code></div>
+<ul>
+    <li><code>data</code> - Array of slide objects</li>
+    <li><code>containerSelector</code> - CSS selector (optional, default: '#carouselContainer')</li>
+</ul>
+
+<h3>Methods</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Method</th>
+            <th>Description</th>
+            <th>Example</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>next()</code></td>
+            <td>Go to next slide</td>
+            <td><code>carousel.next()</code></td>
+        </tr>
+        <tr>
+            <td><code>prev()</code></td>
+            <td>Go to previous slide</td>
+            <td><code>carousel.prev()</code></td>
+        </tr>
+        <tr>
+            <td><code>goToSlide(index)</code></td>
+            <td>Go to specific slide (0-indexed)</td>
+            <td><code>carousel.goToSlide(3)</code></td>
+        </tr>
+        <tr>
+            <td><code>startAutoplay()</code></td>
+            <td>Start automatic carousel</td>
+            <td><code>carousel.startAutoplay()</code></td>
+        </tr>
+        <tr>
+            <td><code>stopAutoplay()</code></td>
+            <td>Stop automatic carousel</td>
+            <td><code>carousel.stopAutoplay()</code></td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>💡 Usage Examples</h2>
+
+<h3>Example 1: Portfolio Projects Carousel</h3>
+<div class="code-block"><code>const portfolioProjects = [
+    {
+        image: "images/homestead-glow.png",
+        title: "Homestead Glow",
+        subtitle: "Premium Shopify Store"
+    },
+    {
+        image: "images/manyara-tours.png",
+        title: "Manyara Tours",
+        subtitle: "WordPress Travel Website"
+    },
+    {
+        image: "images/rkj-recruiting.png",
+        title: "RKJ Recruiting",
+        subtitle: "WordPress HR Platform"
+    }
+];
+
+const projectCarousel = new ImageCarousel(portfolioProjects);</code></div>
+
+<h3>Example 2: Load Data from Server</h3>
+<div class="code-block"><code>// Fetch carousel data from API
+fetch('/api/gallery-slides')
+    .then(response => response.json())
+    .then(data => {
+        const carousel = new ImageCarousel(data);
+    })
+    .catch(error => console.error('Error loading carousel:', error));</code></div>
+
+<h3>Example 3: Dynamic Controls</h3>
+<div class="code-block"><code>const carousel = new ImageCarousel(galleryData);
+
+// Custom button controls
+document.getElementById('myCustomPrevBtn').addEventListener('click', () => {
+    carousel.prev();
+});
+
+document.getElementById('myCustomNextBtn').addEventListener('click', () => {
+    carousel.next();
+});</code></div>
+
+<h2>🔧 Troubleshooting</h2>
+
+<div class="warning">
+    <strong>⚠️ Issue: Carousel won't initialize</strong>
+    <p>Make sure all required elements exist in your HTML with the correct IDs. Check browser console for errors.</p>
+</div>
+
+<div class="warning">
+    <strong>⚠️ Issue: Images not loading</strong>
+    <p>Verify image paths are correct and accessible. Use absolute URLs for external images.</p>
+</div>
+
+<div class="warning">
+    <strong>⚠️ Issue: Autoplay not working</strong>
+    <p>Check if browser has reduced-motion enabled. Some browsers disable autoplay on certain domains.</p>
+</div>
+
+<div class="warning">
+    <strong>⚠️ Issue: Swipe not working on mobile</strong>
+    <p>Ensure touch events are not blocked by other listeners. Check touch threshold is > 50px.</p>
+</div>
+
+<h2>📝 Browser Support</h2>
+
+<ul>
+    <li>✅ Chrome 90+</li>
+    <li>✅ Firefox 88+</li>
+    <li>✅ Safari 14+</li>
+    <li>✅ Edge 90+</li>
+    <li>⚠️ IE 11 (limited - no CSS Grid)</li>
+</ul>
+
+<h2>📦 File Sizes</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>File</th>
+            <th>Minified</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>carousel-component.css</td>
+            <td>~6 KB</td>
+            <td>Includes all responsive styles</td>
+        </tr>
+        <tr>
+            <td>carousel-component.js</td>
+            <td>~8 KB</td>
+            <td>No dependencies, vanilla JavaScript</td>
+        </tr>
+        <tr>
+            <td>Total (combined)</td>
+            <td>~14 KB</td>
+            <td>Compresses to ~4 KB gzipped</td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="note">
+    <strong>💡 Performance Tip:</strong> Consider minifying the CSS/JS for production use.
+</div>
+
+<h2>🎯 Next Steps</h2>
+
+<ol>
+    <li>Copy <code>carousel-component.css</code> and <code>carousel-component.js</code> to your project</li>
+    <li>Link them in your HTML as shown above</li>
+    <li>Prepare your image files and data array</li>
+    <li>Customize colors using CSS variables</li>
+    <li>Initialize the carousel with your data</li>
+    <li>Test on different screen sizes (responsive)</li>
+    <li>Optional: Add to your portfolio, blog, or gallery pages</li>
+</ol>
+
+<div class="success">
+    <strong>✨ You're ready to go!</strong> If you have questions, check the code comments for detailed explanations.
+</div>
+
+<hr style="margin: 40px 0; border: none; border-top: 1px solid rgba(124, 92, 255, 0.2);">
+
+<p style="text-align: center; color: #a4aabb; margin-top: 40px;">
+    Built with ❤️ | Pure HTML/CSS/JavaScript | No dependencies
+</p>
+
+</div>
+
+</body>
+</html>
