@@ -9,6 +9,20 @@ const carouselItems = document.querySelectorAll('.carousel-item');
 
 let currentIndex = 0;
 const itemCount = carouselItems.length;
+let autoplayInterval;
+
+function startAutoplay() {
+    stopAutoplay();
+    autoplayInterval = window.setInterval(() => {
+        nextSlide();
+    }, 5000);
+}
+
+function stopAutoplay() {
+    if (autoplayInterval) {
+        window.clearInterval(autoplayInterval);
+    }
+}
 
 // Initialize carousel
 function initCarousel() {
@@ -83,8 +97,18 @@ function prevSlide() {
 }
 
 // Event listeners
-carouselNext.addEventListener('click', nextSlide);
-carouselPrev.addEventListener('click', prevSlide);
+carouselNext.addEventListener('click', () => {
+    nextSlide();
+    startAutoplay();
+});
+
+carouselPrev.addEventListener('click', () => {
+    prevSlide();
+    startAutoplay();
+});
+
+carouselContainer.addEventListener('mouseenter', stopAutoplay);
+carouselContainer.addEventListener('mouseleave', startAutoplay);
 
 // Click on carousel item to open website
 carouselItems.forEach(item => {
@@ -101,4 +125,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 // Initialize on load
-document.addEventListener('DOMContentLoaded', initCarousel);
+document.addEventListener('DOMContentLoaded', () => {
+    initCarousel();
+    startAutoplay();
+});
